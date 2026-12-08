@@ -31,7 +31,10 @@
     font-family:'Plus Jakarta Sans','DM Sans',system-ui,sans-serif;
     background:var(--bg);
     color:var(--text);
-    min-height:100vh;
+    height:100vh;
+    overflow:hidden;
+    display:flex;
+    flex-direction:column;
   }
 
   /* ── TOPBAR ── */
@@ -50,9 +53,9 @@
     color:var(--indigo);
   }
   .date-chip {
-    font-family:'Space Mono',monospace; font-size:9px; color:var(--text-3);
-    background:var(--surface2); border:1px solid var(--border);
-    letter-spacing:.1em; text-transform:uppercase; padding:4px 10px; border-radius:0;
+    font-family:'Plus Jakarta Sans',sans-serif; font-size:14px; font-weight:700; color:var(--text);
+    background:transparent; border:none;
+    letter-spacing:.01em; padding:4px 10px; border-radius:0;
   }
   .stats { display:flex; gap:28px; align-items:center; }
   .stat { text-align:center; }
@@ -65,11 +68,11 @@
 
   /* ── GRIDS ── */
   .grid-budget  { display:grid; grid-template-columns:1fr; gap:0; padding:0 16px 28px; max-width:1600px; margin:0 auto; position:relative; z-index:1; }
-  .grid-top    { display:grid; grid-template-columns:1fr 1.35fr 1fr; gap:0; padding:20px 16px 0; max-width:1600px; margin:0 auto; position:relative; z-index:1; }
+  .grid-top    { display:grid; grid-template-columns:1fr 1.35fr 1fr; gap:0; padding:12px 16px; max-width:1600px; width:100%; margin:0 auto; position:relative; z-index:1; flex:1; overflow:hidden; }
   .grid-bottom { display:grid; grid-template-columns:1fr 1fr; gap:0; padding:0 16px 24px; max-width:1600px; margin:0 auto; position:relative; z-index:1; }
 
   /* ── PANEL ── */
-  .panel { background:var(--surface); border:1px solid var(--border); border-radius:0; box-shadow:var(--shadow); overflow:hidden; margin:8px; position:relative; z-index:1; transition:box-shadow .2s; }
+  .panel { background:var(--surface); border:1px solid var(--border); border-radius:0; box-shadow:var(--shadow); overflow:hidden; margin:8px; position:relative; z-index:1; transition:box-shadow .2s; display:flex; flex-direction:column; height:calc(100% - 16px); }
   .panel:hover { box-shadow:0 12px 50px rgba(0,0,0,.75), 0 2px 8px rgba(0,0,0,.5), inset 0 1px 0 rgba(255,255,255,.05); }
   .panel-header { display:flex; align-items:stretch; border-bottom:1px solid var(--border); position:relative; background:rgba(255,255,255,.02); }
   .panel-header::before { content:''; position:absolute; top:0; left:0; right:0; height:4px; }
@@ -81,7 +84,7 @@
   .color-indigo{color:var(--indigo);}.color-rust{color:var(--rust);}.color-wine{color:var(--wine);}.color-navy{color:var(--navy);}.color-plum{color:var(--plum);}
   .badge { font-family:'Space Mono',monospace; font-size:11px; font-weight:700; padding:3px 10px; border-radius:0; border:1.5px solid currentColor; background:transparent; }
   .badge-indigo{color:var(--indigo);} .badge-rust{color:var(--rust);} .badge-wine{color:var(--wine);} .badge-navy{color:var(--navy);} .badge-plum{color:var(--plum);}
-  .panel-body { padding:16px 20px 20px; max-height:470px; overflow-y:auto; }
+  .panel-body { padding:16px 20px 20px; flex:1; overflow-y:auto; min-height:0; }
   .panel-body::-webkit-scrollbar{width:5px;}
   .panel-body::-webkit-scrollbar-track{background:transparent;}
   .panel-body::-webkit-scrollbar-thumb{background:var(--border);border-radius:0;}
@@ -635,7 +638,7 @@ function buildMilestoneSteps(p,clr){
 .pin-btn.pinned { opacity:1; }
 .panel { background:var(--surface); border:1px solid var(--border); border-radius:0; box-shadow:var(--shadow); overflow:hidden; margin:8px; }
 .panel:hover { box-shadow:0 4px 24px rgba(30,41,59,.1); }
-.panel-body { max-height:480px; overflow-y:auto; }
+.panel-body { flex:1; overflow-y:auto; min-height:0; }
 .panel-body::-webkit-scrollbar { width:4px; }
 .panel-body::-webkit-scrollbar-track { background:transparent; }
 .panel-body::-webkit-scrollbar-thumb { background:var(--border); border-radius:0; }
@@ -698,7 +701,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--indigo);box-shadow:0 
 .panel-header { padding:0; min-height:44px; }
 .panel-title { font-size:11px; font-weight:800; letter-spacing:.1em; text-transform:uppercase; padding:0 14px; }
 .panel-stripe { width:3px; }
-.panel-body { padding:12px 14px 14px; max-height:500px; overflow-y:auto; }
+.panel-body { padding:12px 14px 14px; flex:1; overflow-y:auto; min-height:0; }
 
 /* ── Zone headers — refined ── */
 .zone-header { padding:7px 12px; }
@@ -1737,14 +1740,11 @@ function removePerson(id){S.people=S.people.filter(p=>p.id!==id);S.topics=S.topi
 function movePersonUp(id){const i=S.people.findIndex(p=>p.id===id);if(i<=0)return;[S.people[i-1],S.people[i]]=[S.people[i],S.people[i-1]];save();renderPeople();renderTopics();}
 function renderPeople(){
   const bar=document.getElementById('peopleBar');
-  const tSel=document.getElementById('topicPerson'),mSel=document.getElementById('meetingPerson');
+  const tSel=document.getElementById('topicPerson');
   const chips=S.people.map((p,i)=>`<div class="person-chip"><div class="avatar ${avClass(i)}">${initials(p.name)}</div>${esc(p.name)}${i>0?`<button class="rm-p" title="Move up" onclick="movePersonUp('${p.id}')">↑</button>`:''}<button class="rm-p" onclick="removePerson('${p.id}')">×</button></div>`).join('');
   bar.innerHTML=chips+`<div class="add-person-row fw"><input type="text" id="newPersonIn" placeholder="Add team member…" onkeydown="if(event.key==='Enter')addPerson()" /><button class="btn btn-wine btn-sm" onclick="addPerson()">+ Add</button></div>`;
-  const tCur=tSel.value,mCur=mSel.value;
-  tSel.innerHTML='<option value="">Everyone</option>'+S.people.map(p=>`<option value="${p.id}">${esc(p.name)}</option>`).join('');
-  mSel.innerHTML='<option value="">—</option>'+S.people.map(p=>`<option value="${p.id}">${esc(p.name)}</option>`).join('');
-  if(S.people.find(p=>p.id===tCur))tSel.value=tCur;
-  if(S.people.find(p=>p.id===mCur))mSel.value=mCur;
+  const tCur=tSel?tSel.value:'';
+  if(tSel){tSel.innerHTML='<option value="">Everyone</option>'+S.people.map(p=>`<option value="${p.id}">${esc(p.name)}</option>`).join('');if(S.people.find(p=>p.id===tCur))tSel.value=tCur;}
 }
 
 /* ── TOPICS ── */
@@ -1883,7 +1883,7 @@ function decCompact(d,i,total){
   </div>`;
 }
 
-function {
+function renderDecisions(){
   const list=document.getElementById('decisionList');
   const fmt=getFmt('decFmt');
   if(!S.decisions.length){list.innerHTML='<div class="empty-state"><div class="empty-icon">⚖️</div>No decisions logged yet</div>';return;}
@@ -2032,7 +2032,7 @@ function mtgCompact(m){
   </div>`;
 }
 
-function {
+function renderMeetings(){
   const list=document.getElementById('meetingList');
   const fmt=getFmt('mtgFmt');
   if(!S.meetings.length){list.innerHTML='<div class="empty-state"><div class="empty-icon">📋</div>No meetings logged yet</div>';return;}
@@ -3303,7 +3303,7 @@ function fmtMoney(n){
   return '$'+Number(n).toLocaleString('en-US',{minimumFractionDigits:0,maximumFractionDigits:0});
 }
 
-function {
+function renderBudget(){
   if(!S.budgetItems)S.budgetItems=[];
   const items=S.budgetItems;
   const total=items.reduce((s,x)=>s+(x.amount||0),0);
