@@ -10,21 +10,21 @@
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
   :root {
-    --bg:#060B18; --surface:#0C1226; --surface2:#111A36; --surface3:#18234A; --border:#1C2C4E;
-    --indigo:#60A5FA; --indigo-med:#93C5FD; --indigo-dim:rgba(96,165,250,.13); --indigo-mid:#2563EB; --indigo-glow:rgba(96,165,250,.28);
-    --rust:#FB923C;   --rust-med:#FDBA74;   --rust-dim:rgba(251,146,60,.13);   --rust-mid:#C2410C;   --rust-glow:rgba(251,146,60,.28);
-    --wine:#A78BFA;   --wine-med:#C4B5FD;   --wine-dim:rgba(167,139,250,.13);  --wine-mid:#7C3AED;   --wine-glow:rgba(167,139,250,.28);
-    --navy:#34D399;   --navy-med:#6EE7B7;   --navy-dim:rgba(52,211,153,.13);   --navy-mid:#059669;   --navy-glow:rgba(52,211,153,.28);
-    --plum:#F472B6;   --plum-med:#F9A8D4;   --plum-dim:rgba(244,114,182,.13);  --plum-mid:#DB2777;   --plum-glow:rgba(244,114,182,.28);
-    --red:#F87171;    --red-dim:rgba(248,113,113,.15);
-    --amber:#FBBF24;  --amber-dim:rgba(251,191,36,.15);
-    --pine:#10B981;   --pine-dim:rgba(16,185,129,.15);
-    --slate:#94A3B8;  --slate-dim:rgba(148,163,184,.12);  --slate-text:#94A3B8;
-    --text:#E2EAFF; --text-2:#6B88B8; --text-3:#334466; --logo:#E2EAFF;
-    --rule:rgba(255,255,255,.05);
-    --shadow:0 8px 40px rgba(0,0,0,.7), 0 2px 8px rgba(0,0,0,.5), inset 0 1px 0 rgba(255,255,255,.04);
-    --shadow-sm:0 2px 12px rgba(0,0,0,.5);
-    --radius:14px;
+    --bg:#D8DCE8; --surface:#FFFFFF; --surface2:#E8EBF4; --surface3:#DDE1ED; --border:#B0BBCF;
+    --indigo:#3A5578; --indigo-med:#5C80B0; --indigo-dim:rgba(58,85,120,.12);  --indigo-mid:#2B4160; --indigo-glow:rgba(58,85,120,.22);
+    --rust:#6B2D6B;   --rust-med:#9B4A9B;   --rust-dim:rgba(107,45,107,.12);  --rust-mid:#552255;   --rust-glow:rgba(107,45,107,.22);
+    --wine:#5C4880;   --wine-med:#8B72B8;   --wine-dim:rgba(92,72,128,.12);   --wine-mid:#4A3868;   --wine-glow:rgba(92,72,128,.22);
+    --navy:#A0621E;   --navy-med:#C8862E;   --navy-dim:rgba(160,98,30,.12);   --navy-mid:#8B5218;   --navy-glow:rgba(160,98,30,.22);
+    --plum:#B01855;   --plum-med:#D94080;   --plum-dim:rgba(176,24,85,.12);   --plum-mid:#8E1244;   --plum-glow:rgba(176,24,85,.22);
+    --red:#991B1B;    --red-dim:rgba(153,27,27,.12);
+    --amber:#A0621E;  --amber-dim:rgba(160,98,30,.12);
+    --pine:#4A3868;   --pine-dim:rgba(74,56,104,.12);
+    --slate:#334155;  --slate-dim:rgba(51,65,85,.13);  --slate-text:#334155;
+    --text:#060C1E; --text-2:#1E293B; --text-3:#64748B; --logo:#060C1E;
+    --rule:rgba(0,0,0,.10);
+    --shadow:0 4px 20px rgba(6,12,30,.14), 0 1px 4px rgba(6,12,30,.10);
+    --shadow-sm:0 2px 8px rgba(6,12,30,.12);
+    --radius:0;
   }
 
   body {
@@ -32,34 +32,27 @@
     background:var(--bg);
     color:var(--text);
     min-height:100vh;
-    background-image:
-      radial-gradient(ellipse 80% 50% at 10% 0%, rgba(96,165,250,.09) 0%, transparent 60%),
-      radial-gradient(ellipse 60% 40% at 90% 100%, rgba(167,139,250,.07) 0%, transparent 60%);
-    background-attachment: fixed;
   }
 
   /* ── TOPBAR ── */
   .topbar {
-    background:rgba(6,11,24,.92);
+    background:var(--surface);
     border-bottom:1px solid var(--border);
     padding:10px 28px;
     display:flex; align-items:center; justify-content:space-between;
     position:sticky; top:0; z-index:30;
-    backdrop-filter:blur(24px);
-    -webkit-backdrop-filter:blur(24px);
-    box-shadow:0 1px 0 var(--border), 0 4px 20px rgba(0,0,0,.5);
+    box-shadow:var(--shadow-sm);
   }
   .topbar-left { display:flex; align-items:center; gap:16px; }
   .logo {
     font-family:'Cormorant Garamond',serif;
-    font-size:20px; font-weight:700; letter-spacing:.12em;
-    background:linear-gradient(135deg, #E2EAFF 0%, #93C5FD 60%, #A78BFA 100%);
-    -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text;
+    font-size:20px; font-weight:700; letter-spacing:.08em;
+    color:var(--indigo);
   }
   .date-chip {
     font-family:'Space Mono',monospace; font-size:9px; color:var(--text-3);
-    background:rgba(255,255,255,.04); border:1px solid var(--border);
-    letter-spacing:.1em; text-transform:uppercase; padding:4px 10px; border-radius:20px;
+    background:var(--surface2); border:1px solid var(--border);
+    letter-spacing:.1em; text-transform:uppercase; padding:4px 10px; border-radius:0;
   }
   .stats { display:flex; gap:28px; align-items:center; }
   .stat { text-align:center; }
@@ -76,7 +69,7 @@
   .grid-bottom { display:grid; grid-template-columns:1fr 1fr; gap:0; padding:0 16px 24px; max-width:1600px; margin:0 auto; position:relative; z-index:1; }
 
   /* ── PANEL ── */
-  .panel { background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); box-shadow:var(--shadow); overflow:hidden; margin:8px; position:relative; z-index:1; transition:box-shadow .2s; }
+  .panel { background:var(--surface); border:1px solid var(--border); border-radius:0; box-shadow:var(--shadow); overflow:hidden; margin:8px; position:relative; z-index:1; transition:box-shadow .2s; }
   .panel:hover { box-shadow:0 12px 50px rgba(0,0,0,.75), 0 2px 8px rgba(0,0,0,.5), inset 0 1px 0 rgba(255,255,255,.05); }
   .panel-header { display:flex; align-items:stretch; border-bottom:1px solid var(--border); position:relative; background:rgba(255,255,255,.02); }
   .panel-header::before { content:''; position:absolute; top:0; left:0; right:0; height:4px; }
@@ -91,7 +84,7 @@
   .panel-body { padding:16px 20px 20px; max-height:470px; overflow-y:auto; }
   .panel-body::-webkit-scrollbar{width:5px;}
   .panel-body::-webkit-scrollbar-track{background:transparent;}
-  .panel-body::-webkit-scrollbar-thumb{background:var(--border);border-radius:4px;}
+  .panel-body::-webkit-scrollbar-thumb{background:var(--border);border-radius:0;}
   .panel-body::-webkit-scrollbar-thumb:hover{background:var(--surface3);}
 
   /* ── FORMAT RADIO — underline style ── */
@@ -185,7 +178,109 @@
   .p-med{border-color:#C8B890;color:var(--amber);}
   .p-low{border-color:#B0B8C0;color:var(--slate-text);}
 
-  /* ── PROJECTS ── */
+  
+/* ── MILESTONES & STEPS ── */
+function addMilestone(pid){
+  const inp=document.getElementById('ms-in-'+pid);
+  if(!inp||!inp.value.trim())return;
+  const p=S.projects.find(p=>p.id===pid);
+  if(!p){return;}
+  if(!p.milestones)p.milestones=[];
+  const dateVal=document.getElementById('ms-date-'+pid);
+  p.milestones.push({id:uid(),name:inp.value.trim(),date:dateVal?dateVal.value:'',open:true,steps:[]});
+  inp.value='';if(dateVal)dateVal.value='';
+  saveH();renderProjects();
+}
+function toggleMilestone(pid,mid){
+  const p=S.projects.find(p=>p.id===pid);if(!p)return;
+  const m=(p.milestones||[]).find(m=>m.id===mid);if(m)m.open=!m.open;
+  save();renderProjects();
+}
+function deleteMilestone(pid,mid){
+  const p=S.projects.find(p=>p.id===pid);if(!p)return;
+  p.milestones=(p.milestones||[]).filter(m=>m.id!==mid);
+  saveH();renderProjects();renderTasks();
+}
+function addStep(pid,mid){
+  const inp=document.getElementById('step-in-'+mid);
+  if(!inp||!inp.value.trim())return;
+  const p=S.projects.find(p=>p.id===pid);if(!p)return;
+  const m=(p.milestones||[]).find(m=>m.id===mid);if(!m)return;
+  const dateVal=document.getElementById('step-date-'+mid);
+  const pri=document.getElementById('step-pri-'+mid);
+  m.steps.push({id:uid(),text:inp.value.trim(),date:dateVal?dateVal.value:'',priority:pri?pri.value:'med',done:false,createdAt:new Date().toISOString()});
+  inp.value='';if(dateVal)dateVal.value='';
+  saveH();renderProjects();renderTasks();
+}
+function toggleStep(pid,mid,sid){
+  const p=S.projects.find(p=>p.id===pid);if(!p)return;
+  const m=(p.milestones||[]).find(m=>m.id===mid);if(!m)return;
+  const s=m.steps.find(s=>s.id===sid);if(s)s.done=!s.done;
+  saveH();renderProjects();renderTasks();
+}
+function deleteStep(pid,mid,sid){
+  const p=S.projects.find(p=>p.id===pid);if(!p)return;
+  const m=(p.milestones||[]).find(m=>m.id===mid);if(!m)return;
+  m.steps=m.steps.filter(s=>s.id!==sid);
+  saveH();renderProjects();renderTasks();
+}
+function buildMilestoneSteps(p,clr){
+  if(!p.milestones||!p.milestones.length){
+    return`<div class="ms-empty">No milestones yet — add one below to build your project roadmap</div>`;
+  }
+  // Sort milestones by date
+  const sorted=[...p.milestones].sort((a,b)=>(a.date||'zzz').localeCompare(b.date||'zzz'));
+  return sorted.map(m=>{
+    const mDate=m.date?fmtDate(m.date):'No date';
+    const doneSteps=m.steps.filter(s=>s.done).length;
+    const totalSteps=m.steps.length;
+    const pct=totalSteps?Math.round(doneSteps/totalSteps*100):0;
+    // Sort steps by date (long to short)
+    const steps=[...m.steps].sort((a,b)=>(a.date||'zzz').localeCompare(b.date||'zzz'));
+    const stepRows=steps.map(s=>{
+      const now=new Date();now.setHours(0,0,0,0);
+      const due=s.date?parseDate(s.date):null;
+      const daysAway=due?daysBetween(now,due):null;
+      let urgency='';
+      if(daysAway!==null){
+        if(daysAway<0)urgency='step-overdue';
+        else if(daysAway<=2)urgency='step-urgent';
+        else if(daysAway<=7)urgency='step-soon';
+      }
+      const dueLabel=s.date?`<span class="step-date ${urgency}">${daysAway!==null&&daysAway<0?Math.abs(daysAway)+'d overdue':daysAway===0?'Today':daysAway===1?'Tomorrow':fmtDate(s.date)}</span>`:'';
+      return`<div class="ms-step ${s.done?'done':''} ${urgency}" id="ms-step-${s.id}">
+        <input type="checkbox" ${s.done?'checked':''} onchange="toggleStep('${p.id}','${m.id}','${s.id}')" />
+        <span class="ptag p-${s.priority||'med'}">${s.priority||'med'}</span>
+        <span class="step-text">${esc(s.text)}</span>
+        ${dueLabel}
+        <button class="del-btn" onclick="deleteStep('${p.id}','${m.id}','${s.id}')">×</button>
+      </div>`;
+    }).join('');
+    return`<div class="milestone-block">
+      <div class="milestone-header" onclick="toggleMilestone('${p.id}','${m.id}')">
+        <span class="ms-chevron">${m.open!==false?'▾':'▸'}</span>
+        <span class="ms-icon">🏁</span>
+        <span class="ms-name">${esc(m.name)}</span>
+        <span class="ms-date">${mDate}</span>
+        ${totalSteps?`<span class="ms-progress-pill">${doneSteps}/${totalSteps} · ${pct}%</span>`:''}
+        <button class="del-btn ms-del" onclick="event.stopPropagation();deleteMilestone('${p.id}','${m.id}')">×</button>
+      </div>
+      <div class="milestone-body" style="display:${m.open!==false?'block':'none'}">
+        ${steps.length?`<div class="ms-steps">${stepRows}</div>`:'<div class="ms-empty-steps">No steps yet</div>'}
+        <div class="step-add-row">
+          <input type="text" id="step-in-${m.id}" placeholder="Add step…" onkeydown="if(event.key==='Enter')addStep('${p.id}','${m.id}')" />
+          <select id="step-pri-${m.id}" style="width:70px">
+            <option value="high">High</option><option value="med" selected>Med</option><option value="low">Low</option>
+          </select>
+          <input type="date" id="step-date-${m.id}" style="width:130px" />
+          <button onclick="addStep('${p.id}','${m.id}')" style="color:${clr.main};border:1px solid ${clr.main};padding:4px 10px;background:transparent;cursor:pointer;border-radius:0;font-size:11px;">+ Step</button>
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+/* ── PROJECTS ── */
   .add-project-form{margin-bottom:16px;}
   .apr1{display:flex;gap:10px;margin-bottom:8px;}
   .apr1 input[type=text]{flex:1;}
@@ -344,7 +439,7 @@
   .gantt-row:not(:last-child) { border-bottom:1px solid var(--border); }
   .gantt-label { font-family:'Space Mono',monospace; font-size:9px; font-weight:700; width:200px; min-width:200px; flex-shrink:0; padding:0 12px 0 14px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; letter-spacing:.04em; border-right:2px solid var(--border); box-sizing:border-box; }
   .gantt-track { flex:1; position:relative; height:100%; min-width:0; }
-  .gantt-bar { position:absolute; top:6px; height:20px; border-radius:1px; }
+  .gantt-bar { position:absolute; top:6px; height:20px; border-radius:0; }
   .gantt-bar-label { position:absolute; top:50%; transform:translateY(-50%); font-family:'Space Mono',monospace; font-size:8px; color:rgba(255,255,255,.9); font-weight:700; white-space:nowrap; padding:0 6px; pointer-events:none; }
   .gantt-today { position:absolute; top:0; bottom:0; width:2px; z-index:3; }
   .gantt-today::before { content:'TODAY'; position:absolute; top:-18px; left:50%; transform:translateX(-50%); font-family:'Space Mono',monospace; font-size:7px; font-weight:700; color:var(--rust); white-space:nowrap; }
@@ -356,7 +451,7 @@
   .exec-proj-row:last-child { border-bottom:none; }
   .exec-proj-header { display:flex; align-items:center; gap:12px; padding:11px 14px; cursor:pointer; transition:background .1s; }
   .exec-proj-header:hover { background:var(--surface2); }
-  .exec-color-bar { width:4px; height:28px; flex-shrink:0; border-radius:1px; }
+  .exec-color-bar { width:4px; height:28px; flex-shrink:0; border-radius:0; }
 
   /* ── GANTT CONTROLS ── */
   .gantt-controls{display:flex;align-items:center;gap:4px;padding:8px 12px;border-bottom:1px solid var(--border);background:var(--surface2);flex-wrap:wrap;}
@@ -510,24 +605,242 @@
   .cancel-btn{font-family:'Space Mono',monospace;font-size:9px;padding:4px 12px;border:1px solid var(--border);color:var(--text-3);background:transparent;border-radius:0;cursor:pointer;text-transform:uppercase;letter-spacing:.1em;}
   /* focus item date/time in project */
   .focus-item-meta{font-family:'Space Mono',monospace;font-size:9px;color:var(--text-3);margin-left:4px;letter-spacing:.04em;}
+
+/* ══════════════════════════════════════════
+   3-ZONE DAILY FOCUS + WHITE REFRESH
+   ══════════════════════════════════════════ */
+
+.zone-today, .zone-week, .zone-queue { margin-bottom:12px; }
+.zone-header { display:flex; align-items:center; gap:8px; padding:6px 10px; border-radius:0; }
+.zone-title { font-family:'Space Mono',monospace; font-size:9px; font-weight:700; letter-spacing:.16em; text-transform:uppercase; }
+.zone-hint { font-size:9px; color:var(--text-3); margin-left:auto; }
+.zone-count { font-family:'Space Mono',monospace; font-size:9px; font-weight:700; padding:1px 7px; border-radius:0; margin-left:auto; }
+.zone-chevron { font-size:11px; color:var(--text-3); margin-left:4px; }
+.zone-header-today { background:rgba(37,99,235,.07); border:1px solid rgba(37,99,235,.18); border-bottom:none; }
+.zone-header-today .zone-title { color:var(--indigo); }
+.zone-today .items-list { border-radius:0 0 6px 6px; border-top:2px solid var(--indigo); }
+.task-today { background:rgba(37,99,235,.02); }
+.task-today:hover { background:rgba(37,99,235,.06) !important; border-left-color:var(--indigo) !important; }
+.zone-header-week { background:rgba(13,148,136,.06); border:1px solid rgba(13,148,136,.15); border-bottom:none; }
+.zone-header-week .zone-title { color:var(--rust); }
+.zone-header-week .zone-count { background:rgba(13,148,136,.1); color:var(--rust); }
+.zone-week .items-list { border-radius:0 0 6px 6px; border-top:2px solid var(--rust); }
+.task-week:hover { background:rgba(13,148,136,.05) !important; border-left-color:var(--rust) !important; }
+.zone-header-queue { background:var(--surface2); border:1px solid var(--border); border-radius:0; }
+.zone-header-queue .zone-title { color:var(--text-3); }
+.zone-header-queue .zone-count { background:var(--surface3); color:var(--text-3); }
+#queueBody .items-list { border-radius:0 0 6px 6px; border:1px solid var(--border); border-top:2px solid var(--border); }
+.pin-btn { background:none; border:none; cursor:pointer; font-size:11px; opacity:.2; padding:2px 4px; transition:opacity .15s; }
+.pin-btn:hover { opacity:.6; }
+.pin-btn.pinned { opacity:1; }
+.panel { background:var(--surface); border:1px solid var(--border); border-radius:0; box-shadow:var(--shadow); overflow:hidden; margin:8px; }
+.panel:hover { box-shadow:0 4px 24px rgba(30,41,59,.1); }
+.panel-body { max-height:480px; overflow-y:auto; }
+.panel-body::-webkit-scrollbar { width:4px; }
+.panel-body::-webkit-scrollbar-track { background:transparent; }
+.panel-body::-webkit-scrollbar-thumb { background:var(--border); border-radius:0; }
+.item { border-left:3px solid transparent; transition:border-left-color .12s, background .1s; }
+.item:hover { background:var(--surface2); border-left-color:var(--indigo); }
+.topic-item { border-left:3px solid transparent; transition:border-left-color .12s, background .1s; }
+.topic-item:hover { background:var(--surface2); border-left-color:var(--wine); }
+.p-high { background:rgba(220,38,38,.08); color:#DC2626; border:1px solid rgba(220,38,38,.22); border-radius:0; }
+.p-med  { background:rgba(217,119,6,.08); color:#D97706; border:1px solid rgba(217,119,6,.22); border-radius:0; }
+.p-low  { background:rgba(5,150,105,.08); color:#059669; border:1px solid rgba(5,150,105,.22); border-radius:0; }
+.s-active   { background:rgba(37,99,235,.08); color:var(--indigo); border:1px solid rgba(37,99,235,.2); border-radius:0; }
+.s-planning { background:rgba(217,119,6,.08); color:var(--amber); border:1px solid rgba(217,119,6,.2); border-radius:0; }
+.s-done     { background:rgba(5,150,105,.08); color:var(--pine); border:1px solid rgba(5,150,105,.2); border-radius:0; }
+.s-blocked  { background:rgba(220,38,38,.08); color:var(--red); border:1px solid rgba(220,38,38,.2); border-radius:0; }
+.s-paused   { background:rgba(100,116,139,.08); color:var(--slate); border:1px solid rgba(100,116,139,.2); border-radius:0; }
+#undoBtn,#redoBtn,#syncBtn,#autoFileBtn { background:var(--surface2); border:1px solid var(--border); color:var(--text-2); border-radius:0; }
+#undoBtn:not([disabled]):hover,#redoBtn:not([disabled]):hover { background:var(--surface3); color:var(--text); }
+.stripe-indigo{background:var(--indigo);} .stripe-rust{background:var(--rust);} .stripe-wine{background:var(--wine);}
+.stripe-navy{background:var(--navy);} .stripe-plum{background:var(--plum);} .stripe-copper{background:var(--amber);}
+.color-indigo{color:var(--indigo);} .color-rust{color:var(--rust);} .color-wine{color:var(--wine);}
+.color-navy{color:var(--navy);} .color-plum{color:var(--plum);} .color-copper{color:var(--amber);}
+::-webkit-scrollbar{width:4px;height:4px;} ::-webkit-scrollbar-track{background:transparent;} ::-webkit-scrollbar-thumb{background:var(--border);border-radius:0;}
+input[type=text],input[type=date],input[type=time],input[type=number],select,textarea{background:var(--surface);border-color:var(--border);color:var(--text);border-radius:0;}
+input:focus,select:focus,textarea:focus{border-color:var(--indigo);box-shadow:0 0 0 3px rgba(37,99,235,.1);outline:none;}
+.person-section{background:var(--surface);border:1px solid var(--border);border-radius:0;overflow:hidden;margin-bottom:10px;}
+.stat-num{font-size:24px;font-weight:800;} .stat-label{color:var(--text-3);font-size:8px;}
+.badge{border-radius:0;}
+.archive-bar{border:1px dashed var(--border);border-radius:0;color:var(--text-3);margin-top:10px;}
+.archive-bar:hover{background:var(--surface2);}
+@keyframes pulse-now-wh{0%,100%{background:rgba(37,99,235,.08)!important;}50%{background:rgba(37,99,235,.16)!important;}}
+.time-now{animation:pulse-now-wh 2s ease infinite!important;border-left:3px solid var(--indigo)!important;}
+.time-soon{background:rgba(37,99,235,.04)!important;border-left:3px solid rgba(37,99,235,.3)!important;}
+
+/* ══════════════════════════════════════════
+   EXECUTIVE DESIGN LAYER + MILESTONES
+   ══════════════════════════════════════════ */
+
+/* ── Topbar — tighter, more authoritative ── */
+.logo { font-size:18px; letter-spacing:.12em; font-weight:700; }
+.topbar { padding:8px 24px; }
+.topbar-right { gap:8px; }
+#undoBtn,#redoBtn { font-size:11px; padding:4px 10px; }
+#backupBtn,#restoreBtn { font-size:11px; padding:5px 12px; font-weight:700; }
+#syncBtn,#autoFileBtn { font-size:10px; padding:4px 8px; }
+
+/* ── Stats bar — KPI tiles ── */
+.stats-bar { background:var(--surface); border-bottom:1px solid var(--border); padding:0 24px; display:flex; align-items:stretch; gap:0; }
+.stat-item { display:flex; flex-direction:column; align-items:center; justify-content:center; padding:10px 20px; border-right:1px solid var(--border); gap:1px; min-width:80px; }
+.stat-num { font-size:22px; font-weight:800; line-height:1; }
+.stat-label { font-family:'Space Mono',monospace; font-size:7px; letter-spacing:.12em; text-transform:uppercase; color:var(--text-3); }
+.c-indigo { color:var(--indigo); }
+.c-rust   { color:var(--rust); }
+.c-wine   { color:var(--wine); }
+.c-navy   { color:var(--navy); }
+.c-plum   { color:var(--plum); }
+
+/* ── Panel — cleaner executive card ── */
+.panel { border-radius:0; box-shadow:0 1px 8px rgba(30,41,59,.07), 0 0 0 1px var(--border); margin:6px; }
+.panel:hover { box-shadow:0 4px 20px rgba(30,41,59,.1), 0 0 0 1px var(--border); }
+.panel-header { padding:0; min-height:44px; }
+.panel-title { font-size:11px; font-weight:800; letter-spacing:.1em; text-transform:uppercase; padding:0 14px; }
+.panel-stripe { width:3px; }
+.panel-body { padding:12px 14px 14px; max-height:500px; overflow-y:auto; }
+
+/* ── Zone headers — refined ── */
+.zone-header { padding:7px 12px; }
+.zone-title { font-size:8px; letter-spacing:.18em; }
+.zone-header-today { border-radius:0; }
+.zone-today .items-list { border-radius:0 0 8px 8px; }
+.zone-header-week { border-radius:0; }
+.zone-week .items-list { border-radius:0 0 8px 8px; }
+.zone-header-queue { border-radius:0; }
+
+/* Zone today items — slightly elevated */
+.task-today { }
+.task-today.item { padding:10px 12px; }
+
+/* ── Item rows ── */
+.item { padding:9px 12px; }
+.item-text { font-size:13px; line-height:1.4; }
+.ptag { font-size:8px; padding:2px 7px; border-radius:0; }
+
+/* ── Milestone & Steps CSS ── */
+.milestone-block {
+  border:1px solid var(--border);
+  border-radius:0;
+  overflow:hidden;
+  margin-bottom:8px;
+}
+.milestone-header {
+  display:flex; align-items:center; gap:8px;
+  padding:8px 12px;
+  background:var(--surface2);
+  cursor:pointer;
+  border-bottom:1px solid var(--border);
+  transition:background .1s;
+}
+.milestone-header:hover { background:var(--surface3); }
+.ms-chevron { font-size:10px; color:var(--text-3); flex-shrink:0; }
+.ms-icon { font-size:13px; flex-shrink:0; }
+.ms-name { font-weight:700; font-size:12px; color:var(--text); flex:1; }
+.ms-date { font-family:'Space Mono',monospace; font-size:9px; color:var(--text-3); }
+.ms-progress-pill {
+  font-family:'Space Mono',monospace; font-size:8px; font-weight:700;
+  padding:2px 8px; border-radius:0;
+  background:rgba(37,99,235,.08); color:var(--indigo);
+  border:1px solid rgba(37,99,235,.18);
+}
+.ms-del { margin-left:4px; }
+.milestone-body { background:var(--surface); }
+.ms-steps { }
+.ms-step {
+  display:flex; align-items:center; gap:8px;
+  padding:8px 14px;
+  border-bottom:1px solid var(--border);
+  font-size:13px;
+  transition:background .1s;
+}
+.ms-step:last-child { border-bottom:none; }
+.ms-step:hover { background:var(--surface2); }
+.ms-step.done { opacity:.5; }
+.ms-step.done .step-text { text-decoration:line-through; }
+.step-text { flex:1; }
+.step-date {
+  font-family:'Space Mono',monospace; font-size:9px;
+  padding:2px 8px; border-radius:0;
+  background:var(--surface2); color:var(--text-3);
+  border:1px solid var(--border);
+  white-space:nowrap;
+}
+.step-date.step-overdue { background:rgba(220,38,38,.08); color:var(--red); border-color:rgba(220,38,38,.25); }
+.step-date.step-urgent  { background:rgba(217,119,6,.08); color:var(--amber); border-color:rgba(217,119,6,.25); }
+.step-date.step-soon    { background:rgba(37,99,235,.08); color:var(--indigo); border-color:rgba(37,99,235,.2); }
+.ms-step.step-overdue { background:rgba(220,38,38,.03); border-left:3px solid var(--red); }
+.ms-step.step-urgent  { background:rgba(217,119,6,.03); border-left:3px solid var(--amber); }
+.step-add-row {
+  display:flex; gap:6px; align-items:center;
+  padding:8px 12px;
+  background:var(--surface2);
+  border-top:1px dashed var(--border);
+  flex-wrap:wrap;
+}
+.step-add-row input[type=text] { flex:1; min-width:120px; }
+.ms-add-row input[type=text] { flex:1; }
+.ms-empty { font-size:12px; color:var(--text-3); padding:10px 0; font-style:italic; }
+.ms-empty-steps { font-size:11px; color:var(--text-3); padding:8px 14px; }
+.ms-section-title { }
+
+/* ── Exec card ── */
+.exec-card-expand { transition:none; }
+.exec-card-inner { padding:16px 16px 16px 214px; }
+
+/* ── Project card ── */
+.project-card { border-radius:0; border:1px solid var(--border); overflow:hidden; margin-bottom:8px; }
+.project-header { padding:10px 14px; }
+
+/* ── Focus items ── */
+.focus-item { padding:8px 10px; border-bottom:1px solid var(--border); font-size:13px; display:flex; align-items:center; gap:8px; }
+.focus-item:last-child { border-bottom:none; }
+
+/* ── Auto-promote badge on task ── */
+.auto-promoted {
+  display:inline-block;
+  font-family:'Space Mono',monospace; font-size:7px; font-weight:700;
+  padding:1px 6px; border-radius:0; margin-left:6px;
+  background:rgba(217,119,6,.1); color:var(--amber); border:1px solid rgba(217,119,6,.25);
+  text-transform:uppercase; letter-spacing:.08em;
+  vertical-align:middle;
+}
+
+/* ── Project step badge on task ── */
+.proj-tag {
+  font-family:'Space Mono',monospace; font-size:8px;
+  padding:1px 7px; border-radius:0;
+  background:var(--surface2); color:var(--text-3);
+  border:1px solid var(--border);
+  margin-left:6px;
+}
+
+/* ── Section label ── */
+.section-label {
+  font-family:'Space Mono',monospace; font-size:8px; font-weight:700;
+  letter-spacing:.18em; text-transform:uppercase; color:var(--text-3);
+  padding:10px 0 6px; display:flex; align-items:center; gap:10px;
+}
+
+/* ── Decision cards ── */
+.decision-card { border:1px solid var(--border); border-radius:0; overflow:hidden; margin-bottom:6px; }
+
+/* ── Meeting cards ── */
+.meeting-card { border:1px solid var(--border); border-radius:0; overflow:hidden; margin-bottom:6px; }
+
+/* ── Gantt ── */
+.gantt-wrap { border:1px solid var(--border); border-radius:0; overflow:hidden; }
+.gantt-ctrl-btn { border-radius:0; font-size:10px; padding:3px 8px; }
+.gantt-ctrl-btn.active { background:var(--indigo); color:#fff; border-color:var(--indigo); }
+
+/* ── Budget ── */
+.budget-item { display:flex; align-items:center; gap:10px; padding:9px 12px; border-bottom:1px solid var(--border); font-size:13px; }
+
 </style>
 </head>
 <body>
 
-<!-- Auto-backup history modal -->
-<div class="backup-history-overlay" id="backupHistoryOverlay" onclick="if(event.target===this)closeBackupHistory()">
-  <div class="backup-history-box">
-    <div class="backup-history-header">
-      <span class="backup-history-title">Auto-Backup History</span>
-      <button onclick="closeBackupHistory()" style="font-family:'Space Mono',monospace;font-size:9px;padding:3px 10px;border:1px solid var(--border);color:var(--text-3);background:transparent;cursor:pointer;border-radius:0;text-transform:uppercase;letter-spacing:.08em;">Close</button>
-    </div>
-    <div class="backup-history-body" id="backupHistoryBody"></div>
-    <div class="backup-history-footer">
-      <span style="font-family:'Space Mono',monospace;font-size:9px;color:var(--text-3);letter-spacing:.04em;">Up to 48 snapshots stored locally (every 30 min) · Click Restore to load any snapshot</span>
-      <button onclick="clearAllAutoBackups()" style="margin-left:auto;font-family:'Space Mono',monospace;font-size:9px;padding:3px 10px;border:1px solid var(--border);color:var(--text-3);background:transparent;cursor:pointer;border-radius:0;text-transform:uppercase;letter-spacing:.08em;">Clear all</button>
-    </div>
-  </div>
-</div>
+
 
   </div>
 </div>
@@ -546,13 +859,10 @@
         style="font-family:'Space Mono',monospace;font-size:11px;padding:4px 10px;border:1px solid var(--navy);background:transparent;color:var(--navy);border-radius:0;cursor:pointer;">⬇ Backup</button>
       <button onclick="openSyncPanel()" id="syncBtn"
         style="font-family:'Space Mono',monospace;font-size:11px;padding:4px 10px;border:1px solid var(--border);background:var(--surface2);color:var(--text-2);border-radius:0;cursor:pointer;" title="Set up cloud sync for cross-device access">☁ Sync</button>
-      <button onclick="pickBackupFile()" id="autoFileBtn"
-        style="font-family:'Space Mono',monospace;font-size:11px;padding:4px 10px;border:1px solid var(--border);background:var(--surface2);color:var(--text-2);border-radius:0;cursor:pointer;" title="Set up automatic file backup">📂 Set Auto-Backup</button>
       <label title="Restore from backup file"
         style="font-family:'Space Mono',monospace;font-size:11px;padding:4px 10px;border:1px solid var(--border);background:var(--surface2);color:var(--text-2);border-radius:0;cursor:pointer;display:inline-flex;align-items:center;">
         ↑ Restore<input type="file" accept=".json" onchange="restoreAll(event)" style="display:none"/>
       </label>
-      <span class="backup-indicator" id="autoBackupIndicator" onclick="openBackupHistory()" title="View auto-backup history">Auto ●</span>
     </div>
   </div>
   <div class="stats">
@@ -562,9 +872,7 @@
     <div class="stat-divider"></div>
     <div class="stat"><div class="stat-num c-wine" id="stTopics">0</div><div class="stat-label">Topics</div></div>
     <div class="stat-divider"></div>
-    <div class="stat"><div class="stat-num c-navy" id="stDecisions">0</div><div class="stat-label">Decisions</div></div>
     <div class="stat-divider"></div>
-    <div class="stat"><div class="stat-num c-plum" id="stMeetings">0</div><div class="stat-label">Meetings</div></div>
   </div>
 </div>
 
@@ -649,7 +957,7 @@
   <div class="panel">
     <div class="panel-header ph-wine">
       <div class="panel-header-inner">
-        <div class="panel-title"><div class="panel-icon icon-wine">💬</div><span class="color-wine">Team Topics</span></div>
+        <div class="panel-title"><div class="panel-icon icon-wine">💬</div><span class="color-wine">My Circle</span></div>
         <span class="badge badge-wine" id="bTopics">0</span>
       </div>
     </div>
@@ -665,7 +973,7 @@
       <div class="people-bar" id="peopleBar"></div>
       <div class="topic-add-row">
         <select id="topicPerson"><option value="">Everyone</option></select>
-        <input type="text" id="topicIn" placeholder="Add discussion item…" />
+        <input type="text" id="topicIn" placeholder="Add 1:1 topic…" />
         <button class="btn btn-wine" onclick="addTopic()">Add</button>
       </div>
       <div id="topicList"></div>
@@ -674,119 +982,7 @@
 
 </div>
 
-<div class="grid-bottom">
 
-  <!-- ── DECISION LOG ── -->
-  <div class="panel">
-    <div class="panel-header ph-navy">
-      <div class="panel-header-inner">
-        <div class="panel-title"><div class="panel-icon icon-navy">⚖️</div><span class="color-navy">Decision Log</span></div>
-        <span class="badge badge-navy" id="bDecisions">0</span>
-      </div>
-    </div>
-    <div class="panel-body fn">
-      <div class="fmt-bar fmt-navy">
-        <input type="radio" name="decFmt" id="df1" value="cards" checked onchange="renderDecisions()">
-        <label for="df1">Cards</label>
-        <input type="radio" name="decFmt" id="df2" value="category" onchange="renderDecisions()">
-        <label for="df2">By Category</label>
-        <input type="radio" name="decFmt" id="df3" value="compact" onchange="renderDecisions()">
-        <label for="df3">Compact</label>
-      </div>
-      <div class="decision-form">
-        <input type="text" id="decisionIn" placeholder="What was decided…" style="width:100%" />
-        <div class="decision-form-row">
-          <input type="text" id="decisionOwner" placeholder="Owner" />
-          <select id="decisionCat">
-            <option value="strategy">Strategy</option><option value="people">People</option>
-            <option value="product">Product</option><option value="finance">Finance</option>
-            <option value="ops">Operations</option><option value="other" selected>Other</option>
-          </select>
-          <input type="date" id="decisionDate" />
-          <button class="btn btn-navy" onclick="addDecision()">Log</button>
-        </div>
-      </div>
-      <div class="section-label">Logged decisions</div>
-      <div id="decisionList"></div>
-    </div>
-  </div>
-
-  <!-- ── MEETING NOTES ── -->
-  <div class="panel">
-    <div class="panel-header ph-plum">
-      <div class="panel-header-inner">
-        <div class="panel-title"><div class="panel-icon icon-plum">📋</div><span class="color-plum">Meeting Notes</span></div>
-        <span class="badge badge-plum" id="bMeetings">0</span>
-      </div>
-    </div>
-    <div class="panel-body fpl">
-      <div class="fmt-bar fmt-plum">
-        <input type="radio" name="mtgFmt" id="mf1" value="list" checked onchange="renderMeetings()">
-        <label for="mf1">Full</label>
-        <input type="radio" name="mtgFmt" id="mf2" value="compact" onchange="renderMeetings()">
-        <label for="mf2">Compact</label>
-        <input type="radio" name="mtgFmt" id="mf3" value="person" onchange="renderMeetings()">
-        <label for="mf3">By Person</label>
-      </div>
-      <div class="meeting-form">
-        <div class="meeting-form-row">
-          <input type="text" id="meetingTitle" placeholder="Meeting title…" />
-          <select id="meetingPerson"><option value="">No attendee</option></select>
-          <input type="date" id="meetingDate" />
-        </div>
-        <div style="display:flex;flex-direction:column;gap:0;flex:1;">
-          <div class="notes-fmt-bar">
-            <button class="notes-fmt-btn" onclick="insertFmt('meetingNotes','bold')" title="Bold — wraps selection in **bold**"><b>B</b></button>
-            <button class="notes-fmt-btn" onclick="insertFmt('meetingNotes','bullet')" title="Bullet — adds - at line start">• List</button>
-            <button class="notes-fmt-btn" onclick="insertFmt('meetingNotes','number')" title="Number — adds 1. at line start">1. List</button>
-          </div>
-          <div style="display:flex;gap:8px;">
-            <textarea id="meetingNotes" placeholder="Key notes, outcomes, context…" style="flex:1;min-height:68px;border-radius:9px;padding:8px 12px;font-size:13px;line-height:1.5;border:1.5px solid var(--border);background:var(--surface2);color:var(--text);outline:none;resize:vertical;"></textarea>
-            <button class="btn btn-plum" onclick="addMeeting()" style="align-self:flex-end">Save</button>
-          </div>
-        </div>
-      </div>
-      <div class="section-label">Meeting history</div>
-      <div id="meetingList"></div>
-    </div>
-  </div>
-
-</div>
-
-<!-- ── BUDGET ROW ── -->
-<div class="grid-budget">
-  <div class="panel">
-    <div class="panel-header ph-copper">
-      <div class="panel-stripe stripe-copper"></div>
-      <div class="panel-header-inner">
-        <div class="panel-title"><div class="panel-icon icon-copper">💰</div><span class="color-copper">2027 HR Budget</span></div>
-        <span class="badge badge-copper" id="bBudget">0 items</span>
-      </div>
-    </div>
-    <div class="panel-body fc">
-
-      <!-- Add item form -->
-      <div style="display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap;">
-        <input type="text" id="biDesc" placeholder="Budget item…" style="flex:1;min-width:160px" />
-        <span style="font-family:'Space Mono',monospace;font-size:10px;color:var(--text-3);align-self:center">$</span>
-        <input type="number" id="biAmount" placeholder="Amount" step="100" style="width:130px;font-family:'Space Mono',monospace;font-size:13px;" />
-        <input type="text" id="biNote" placeholder="Note (optional)" style="width:180px" />
-        <button class="btn btn-copper" onclick="addBudgetItem()">Add</button>
-      </div>
-
-      <!-- Running total -->
-      <div id="budgetTotal" style="display:none;font-family:'Space Mono',monospace;font-size:12px;font-weight:700;
-        padding:10px 14px;background:var(--surface2);border:1px solid var(--border);
-        margin-bottom:14px;display:flex;justify-content:space-between;align-items:center;">
-        <span style="color:var(--text-3);text-transform:uppercase;letter-spacing:.12em;font-size:10px;">2027 Budget Total</span>
-        <span id="budgetTotalAmt" style="color:#7C4A1A;font-size:16px;"></span>
-      </div>
-
-      <!-- List -->
-      <div id="budgetList"></div>
-    </div>
-  </div>
-</div>
 
 
 <script>
@@ -819,7 +1015,7 @@ function redo(){
   S=JSON.parse(_redoStack.pop());
   save();renderAll();updateUndoButtons();
 }
-function renderAll(){renderTasks();renderProjects();renderPeople();renderTopics();renderDecisions();renderMeetings();renderBudget();updateStats();}
+function renderAll(){renderTasks();renderProjects();renderPeople();renderTopics();updateStats();}
 function updateUndoButtons(){
   const u=document.getElementById('undoBtn'),r=document.getElementById('redoBtn');
   if(u){u.disabled=!_undoStack.length;u.style.opacity=_undoStack.length?'1':'.35';}
@@ -874,7 +1070,7 @@ function setDate(){
   ['projStart','decisionDate','meetingDate'].forEach(id=>{const el=document.getElementById(id);if(el)el.value=today();});
 }
 function updateStats(){
-  const ids={stTasks:S.tasks.filter(t=>!t.done).length,stProjects:S.projects.length,stTopics:S.topics.filter(t=>!t.done).length,stDecisions:S.decisions.length,stMeetings:S.meetings.length,bTasks:S.tasks.length,bProjects:S.projects.length,bTopics:S.topics.length,bDecisions:S.decisions.length,bMeetings:S.meetings.length,bBudget:(S.budgetItems||[]).length};
+  const ids={stTasks:S.tasks.filter(t=>!t.done).length,stProjects:S.projects.length,stTopics:S.topics.filter(t=>!t.done).length,bTasks:S.tasks.length,bProjects:S.projects.length,bTopics:S.topics.length};
   Object.entries(ids).forEach(([id,v])=>{const el=document.getElementById(id);if(el)el.textContent=v;});
 }
 
@@ -883,7 +1079,7 @@ function addTask(){
   const v=document.getElementById('taskIn').value.trim();if(!v)return;
   const d=document.getElementById('taskDate').value||'';
   const t=document.getElementById('taskTime').value||'';
-  S.tasks.push({id:uid(),text:v,priority:document.getElementById('taskPri').value,done:false,dueDate:d,dueTime:t,createdAt:new Date().toISOString()});
+  S.tasks.push({id:uid(),text:v,priority:document.getElementById('taskPri').value,done:false,dueDate:d,dueTime:t,createdAt:new Date().toISOString(),pinned:false});
   document.getElementById('taskIn').value='';
   document.getElementById('taskDate').value='';
   document.getElementById('taskTime').value='';
@@ -966,18 +1162,31 @@ function taskDateBadge(t){
   return html;
 }
 
-function taskRow(t,compact){
+function taskRow(t,compact,zone){
   const ts=timeStatus(t.dueDate,t.dueTime);
   const hlCls=ts==='now'?' time-now':ts==='soon'?' time-soon':'';
   const projTag=t.projId?`<span class="proj-tag">${esc(t.projName||'Project')}</span>`:'';
-  return`<div class="item${compact?' compact':''}${hlCls} ${t.done?'done':''}" id="task-${t.id}">
+  const pinBtn=t.isFocusItem?'':` <button class="pin-btn${t.pinned?' pinned':''}" onclick="pinTask('${t.id}')" title="${t.pinned?'Unpin from Today':'Pin to Today'}">📌</button>`;
+  const zoneCls=zone==='today'?' task-today':zone==='week'?' task-week':'';
+  return`<div class="item${compact?' compact':''}${hlCls}${zoneCls} ${t.done?'done':''}" id="task-${t.id}">
     <input type="checkbox" ${t.done?'checked':''} onchange="toggleTask('${t.id}')" />
     <div class="item-text">${compact?'':` <span class="ptag p-${t.priority}">${t.priority}</span>`}${esc(t.text)}${projTag}${taskDateBadge(t)}</div>
-    <button class="edit-pencil" onclick="editTask('${t.id}')">✎</button>
+    ${pinBtn}<button class="edit-pencil" onclick="editTask('${t.id}')">✎</button>
     <button class="del-btn" onclick="deleteTask('${t.id}')">×</button>
   </div>`;
 }
 
+function toggleQueue(){
+  window._queueOpen=window._queueOpen===false?true:false;
+  const body=document.getElementById('queueBody');
+  const chev=document.getElementById('queueChev');
+  if(body)body.style.display=window._queueOpen?'block':'none';
+  if(chev)chev.textContent=window._queueOpen?'▾':'▸';
+}
+function pinTask(id){
+  const t=S.tasks.find(t=>t.id===id);
+  if(t){t.pinned=!t.pinned;saveH();renderTasks();}
+}
 function isFuture(t){
   if(!t.dueDate)return false;
   const due=parseDate(t.dueDate),now=new Date();
@@ -990,7 +1199,7 @@ function renderTasks(){
   const fmt=getFmt('taskFmt');
   const query=(document.getElementById('taskSearch')?.value||'').toLowerCase().trim();
   const ord={high:0,med:1,low:2};
-  // Pull project focus items with a dueDate into the task list
+  // Pull project focus items + milestone steps with dates
   const focusTasks=[];
   S.projects.forEach(p=>{
     p.focus.forEach(f=>{
@@ -998,10 +1207,16 @@ function renderTasks(){
       focusTasks.push({id:'proj_'+p.id+'_'+f.id,text:f.text,priority:'med',done:f.done,
         dueDate:f.dueDate,dueTime:f.dueTime||'',projId:p.id,projName:p.name,isFocusItem:true});
     });
+    (p.milestones||[]).forEach(m=>{
+      (m.steps||[]).forEach(s=>{
+        if(!s.date)return;
+        focusTasks.push({id:'step_'+p.id+'_'+m.id+'_'+s.id,text:s.text,priority:s.priority||'med',done:s.done,
+          dueDate:s.date,dueTime:'',projId:p.id,projName:p.name+' › '+m.name,isFocusItem:true,isStep:true});
+      });
+    });
   });
   const allTasks=[...S.tasks,...focusTasks];
 
-  // searching: show all tasks matching query
   if(query){
     const matched=allTasks.filter(t=>t.text.toLowerCase().includes(query)||
       (t.dueDate&&fmtDate(t.dueDate).toLowerCase().includes(query)));
@@ -1011,43 +1226,87 @@ function renderTasks(){
     return;
   }
 
-  // normal view: only show today-or-past tasks
-  const visible=allTasks.filter(t=>!isFuture(t)&&!t.done);
-  const future=allTasks.filter(t=>isFuture(t)&&!t.done);
+  const active=allTasks.filter(t=>!t.done);
+  const now=new Date(); now.setHours(0,0,0,0);
+  const AUTO_PROMOTE_DAYS=2; // items within this many days auto-promote to TODAY
 
-  // Sort visible: timed items first (by time), then by createdAt desc (newest first)
-  const sorted=visible.sort((a,b)=>{
-    const aT=a.dueTime||'';const bT=b.dueTime||'';
-    if(aT&&!bT)return-1;if(bT&&!aT)return 1;
-    if(aT&&bT)return aT.localeCompare(bT);
-    // newest created first
-    const ac=a.createdAt?new Date(a.createdAt).getTime():0;
-    const bc=b.createdAt?new Date(b.createdAt).getTime():0;
-    return bc-ac;
-  });
+  function daysFromNow(t){ if(!t.dueDate)return null; const due=parseDate(t.dueDate); return daysBetween(now,due); }
+
+  // ── ZONE 1: TODAY — pinned | due today/overdue | due within AUTO_PROMOTE_DAYS (high priority) | undated ──
+  const isToday=t=>{
+    if(t.pinned&&!t.isFocusItem)return true;
+    if(!t.dueDate)return !t.isFocusItem; // undated non-project tasks → today
+    const d=daysFromNow(t);
+    if(d<=0)return true; // today or overdue
+    if(d<=AUTO_PROMOTE_DAYS&&(t.priority==='high'||t.isStep))return true; // auto-promote urgent
+    return false;
+  };
+  const isWeek=t=>{
+    if(isToday(t))return false;
+    if(!t.dueDate)return false;
+    const d=daysFromNow(t);
+    return d>0&&d<=7;
+  };
+  const isQueue=t=>!isToday(t)&&!isWeek(t);
+
+  const todayAll2=active.filter(isToday);
+  const weekTasks=active.filter(isWeek);
+  const queueTasks=active.filter(t=>isQueue(t)&&!t.isFocusItem);
+  const projectQueue=active.filter(t=>isQueue(t)&&t.isFocusItem);
+
+  function sortByTime(arr){
+    return arr.sort((a,b)=>{
+      const aT=a.dueTime||'',bT=b.dueTime||'';
+      if(aT&&!bT)return-1;if(bT&&!aT)return 1;
+      if(aT&&bT)return aT.localeCompare(bT);
+      const ac=a.createdAt?new Date(a.createdAt).getTime():0;
+      const bc=b.createdAt?new Date(b.createdAt).getTime():0;
+      return bc-ac;
+    });
+  }
 
   let html='';
+  const compact=fmt==='compact';
 
-  // ── UPCOMING first (above daily items) ──
-  if(future.length){
-    const sorted2=future.sort((a,b)=>(a.dueDate||'').localeCompare(b.dueDate||'')||ord[a.priority]-ord[b.priority]);
-    html+=`<div class="upcoming-section" style="margin-top:0;margin-bottom:14px;">
-      <div class="section-label">⏳ Upcoming (${future.length})</div>
-      <div class="items-list">${sorted2.map(t=>taskRow(t,fmt==='compact')).join('')}</div>
+  // ── ZONE 1: TODAY ──
+  const todayAll=sortByTime([...todayAll2]);
+  html+=`<div class="zone-today">
+    <div class="zone-header zone-header-today">
+      <span class="zone-title">TODAY</span>
+      <span class="zone-hint">Pin 📌 any item to anchor it here</span>
+    </div>`;
+  if(todayAll.length){
+    html+=`<div class="items-list zone-list">${todayAll.map(t=>taskRow(t,compact,'today')).join('')}</div>`;
+  } else {
+    html+=`<div class="empty-state" style="padding:16px 0 8px">No items for today — add one above or pin from your queue</div>`;
+  }
+  html+=`</div>`;
+
+  // ── ZONE 2: THIS WEEK ──
+  if(weekTasks.length||projectQueue.length){
+    const weekAll=sortByTime([...weekTasks,...projectQueue]);
+    html+=`<div class="zone-week">
+      <div class="zone-header zone-header-week">
+        <span class="zone-title">THIS WEEK</span>
+        <span class="zone-count">${weekAll.length}</span>
+      </div>
+      <div class="items-list zone-list">${weekAll.map(t=>taskRow(t,compact,'week')).join('')}</div>
     </div>`;
   }
 
-  // ── Daily focus items below upcoming ──
-  if(fmt==='grouped'){
-    const groups=[{key:'high',label:'High Priority'},{key:'med',label:'Medium Priority'},{key:'low',label:'Low Priority'}];
-    groups.forEach(g=>{
-      const items=sorted.filter(t=>t.priority===g.key);
-      if(!items.length)return;
-      html+=`<div class="pri-group-hdr">${g.label}</div><div class="items-list" style="margin-bottom:10px">${items.map(t=>taskRow(t,false)).join('')}</div>`;
-    });
-  } else {
-    const compact=fmt==='compact';
-    if(sorted.length) html+=`<div class="items-list">${sorted.map(t=>taskRow(t,compact)).join('')}</div>`;
+  // ── ZONE 3: QUEUE ──
+  const queueOpen=window._queueOpen!==false;
+  if(queueTasks.length){
+    html+=`<div class="zone-queue">
+      <div class="zone-header zone-header-queue" onclick="toggleQueue()" style="cursor:pointer">
+        <span class="zone-title">QUEUE</span>
+        <span class="zone-count">${queueTasks.length}</span>
+        <span class="zone-chevron" id="queueChev">${queueOpen?'▾':'▸'}</span>
+      </div>
+      <div id="queueBody" style="display:${queueOpen?'block':'none'}">
+        <div class="items-list zone-list">${queueTasks.sort((a,b)=>ord[a.priority]-ord[b.priority]).map(t=>taskRow(t,compact,'queue')).join('')}</div>
+      </div>
+    </div>`;
   }
 
   if(!html) html='<div class="empty-state"><div class="empty-icon">✅</div>No tasks — add one above</div>';
@@ -1079,6 +1338,108 @@ function renderTasks(){
   setTimeout(()=>{const el=list.querySelector('.time-now,.time-soon');if(el)el.scrollIntoView({behavior:'smooth',block:'nearest'});},100);
 }
 
+
+/* ── MILESTONES & STEPS ── */
+function addMilestone(pid){
+  const inp=document.getElementById('ms-in-'+pid);
+  if(!inp||!inp.value.trim())return;
+  const p=S.projects.find(p=>p.id===pid);
+  if(!p){return;}
+  if(!p.milestones)p.milestones=[];
+  const dateVal=document.getElementById('ms-date-'+pid);
+  p.milestones.push({id:uid(),name:inp.value.trim(),date:dateVal?dateVal.value:'',open:true,steps:[]});
+  inp.value='';if(dateVal)dateVal.value='';
+  saveH();renderProjects();
+}
+function toggleMilestone(pid,mid){
+  const p=S.projects.find(p=>p.id===pid);if(!p)return;
+  const m=(p.milestones||[]).find(m=>m.id===mid);if(m)m.open=!m.open;
+  save();renderProjects();
+}
+function deleteMilestone(pid,mid){
+  const p=S.projects.find(p=>p.id===pid);if(!p)return;
+  p.milestones=(p.milestones||[]).filter(m=>m.id!==mid);
+  saveH();renderProjects();renderTasks();
+}
+function addStep(pid,mid){
+  const inp=document.getElementById('step-in-'+mid);
+  if(!inp||!inp.value.trim())return;
+  const p=S.projects.find(p=>p.id===pid);if(!p)return;
+  const m=(p.milestones||[]).find(m=>m.id===mid);if(!m)return;
+  const dateVal=document.getElementById('step-date-'+mid);
+  const pri=document.getElementById('step-pri-'+mid);
+  m.steps.push({id:uid(),text:inp.value.trim(),date:dateVal?dateVal.value:'',priority:pri?pri.value:'med',done:false,createdAt:new Date().toISOString()});
+  inp.value='';if(dateVal)dateVal.value='';
+  saveH();renderProjects();renderTasks();
+}
+function toggleStep(pid,mid,sid){
+  const p=S.projects.find(p=>p.id===pid);if(!p)return;
+  const m=(p.milestones||[]).find(m=>m.id===mid);if(!m)return;
+  const s=m.steps.find(s=>s.id===sid);if(s)s.done=!s.done;
+  saveH();renderProjects();renderTasks();
+}
+function deleteStep(pid,mid,sid){
+  const p=S.projects.find(p=>p.id===pid);if(!p)return;
+  const m=(p.milestones||[]).find(m=>m.id===mid);if(!m)return;
+  m.steps=m.steps.filter(s=>s.id!==sid);
+  saveH();renderProjects();renderTasks();
+}
+function buildMilestoneSteps(p,clr){
+  if(!p.milestones||!p.milestones.length){
+    return`<div class="ms-empty">No milestones yet — add one below to build your project roadmap</div>`;
+  }
+  // Sort milestones by date
+  const sorted=[...p.milestones].sort((a,b)=>(a.date||'zzz').localeCompare(b.date||'zzz'));
+  return sorted.map(m=>{
+    const mDate=m.date?fmtDate(m.date):'No date';
+    const doneSteps=m.steps.filter(s=>s.done).length;
+    const totalSteps=m.steps.length;
+    const pct=totalSteps?Math.round(doneSteps/totalSteps*100):0;
+    // Sort steps by date (long to short)
+    const steps=[...m.steps].sort((a,b)=>(a.date||'zzz').localeCompare(b.date||'zzz'));
+    const stepRows=steps.map(s=>{
+      const now=new Date();now.setHours(0,0,0,0);
+      const due=s.date?parseDate(s.date):null;
+      const daysAway=due?daysBetween(now,due):null;
+      let urgency='';
+      if(daysAway!==null){
+        if(daysAway<0)urgency='step-overdue';
+        else if(daysAway<=2)urgency='step-urgent';
+        else if(daysAway<=7)urgency='step-soon';
+      }
+      const dueLabel=s.date?`<span class="step-date ${urgency}">${daysAway!==null&&daysAway<0?Math.abs(daysAway)+'d overdue':daysAway===0?'Today':daysAway===1?'Tomorrow':fmtDate(s.date)}</span>`:'';
+      return`<div class="ms-step ${s.done?'done':''} ${urgency}" id="ms-step-${s.id}">
+        <input type="checkbox" ${s.done?'checked':''} onchange="toggleStep('${p.id}','${m.id}','${s.id}')" />
+        <span class="ptag p-${s.priority||'med'}">${s.priority||'med'}</span>
+        <span class="step-text">${esc(s.text)}</span>
+        ${dueLabel}
+        <button class="del-btn" onclick="deleteStep('${p.id}','${m.id}','${s.id}')">×</button>
+      </div>`;
+    }).join('');
+    return`<div class="milestone-block">
+      <div class="milestone-header" onclick="toggleMilestone('${p.id}','${m.id}')">
+        <span class="ms-chevron">${m.open!==false?'▾':'▸'}</span>
+        <span class="ms-icon">🏁</span>
+        <span class="ms-name">${esc(m.name)}</span>
+        <span class="ms-date">${mDate}</span>
+        ${totalSteps?`<span class="ms-progress-pill">${doneSteps}/${totalSteps} · ${pct}%</span>`:''}
+        <button class="del-btn ms-del" onclick="event.stopPropagation();deleteMilestone('${p.id}','${m.id}')">×</button>
+      </div>
+      <div class="milestone-body" style="display:${m.open!==false?'block':'none'}">
+        ${steps.length?`<div class="ms-steps">${stepRows}</div>`:'<div class="ms-empty-steps">No steps yet</div>'}
+        <div class="step-add-row">
+          <input type="text" id="step-in-${m.id}" placeholder="Add step…" onkeydown="if(event.key==='Enter')addStep('${p.id}','${m.id}')" />
+          <select id="step-pri-${m.id}" style="width:70px">
+            <option value="high">High</option><option value="med" selected>Med</option><option value="low">Low</option>
+          </select>
+          <input type="date" id="step-date-${m.id}" style="width:130px" />
+          <button onclick="addStep('${p.id}','${m.id}')" style="color:${clr.main};border:1px solid ${clr.main};padding:4px 10px;background:transparent;cursor:pointer;border-radius:0;font-size:11px;">+ Step</button>
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+}
+
 /* ── PROJECTS ── */
 const PROJECT_COLORS = [
   {main:'#1D4ED8', light:'#60A5FA', dark:'#1E3A8A'},  // 1 — vivid blue
@@ -1095,7 +1456,7 @@ const SL={active:'Active',planning:'Planning',done:'Done',blocked:'Blocked'};
 const SC={active:'s-active',planning:'s-planning',done:'s-done',blocked:'s-blocked'};
 function addProject(){
   const v=document.getElementById('projIn').value.trim();if(!v)return;
-  S.projects.push({id:uid(),name:v,status:document.getElementById('projStatus').value,start:document.getElementById('projStart').value||'',end:document.getElementById('projEnd').value||'',focus:[],open:true});
+  S.projects.push({id:uid(),name:v,status:document.getElementById('projStatus').value,start:document.getElementById('projStart').value||'',end:document.getElementById('projEnd').value||'',focus:[],milestones:[],open:true});
   document.getElementById('projIn').value='';document.getElementById('projEnd').value='';document.getElementById('projStart').value=today();
   saveH();renderProjects();updateStats();
 }
@@ -1299,6 +1660,15 @@ function renderProjects(){
                   <button onclick="addFocus('${p.id}')" style="color:${clr.main};border:1px solid ${clr.main};font-family:'Space Mono',monospace;font-size:9px;padding:4px 12px;background:transparent;border-radius:0;cursor:pointer;text-transform:uppercase;letter-spacing:.1em">+ Add</button>
                 </div>
               </div>
+              <div class="ms-section-wrap" style="margin-top:14px;border-top:2px solid var(--border);padding-top:12px;">
+                <div class="ms-section-title" style="font-family:'Space Mono',monospace;font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.14em;color:var(--text-3);margin-bottom:8px;">📋 Milestones & Steps</div>
+                ${buildMilestoneSteps(p,clr)}
+                <div class="ms-add-row" style="display:flex;gap:6px;align-items:center;margin-top:10px;padding-top:8px;border-top:1px dashed var(--border);">
+                  <input type="text" id="ms-in-${p.id}" placeholder="Add milestone…" style="flex:1" onkeydown="if(event.key==='Enter')addMilestone('${p.id}')" />
+                  <input type="date" id="ms-date-${p.id}" style="width:130px" />
+                  <button onclick="addMilestone('${p.id}')" style="color:${clr.main};border:1px solid ${clr.main};padding:4px 12px;background:transparent;cursor:pointer;border-radius:0;font-size:11px;white-space:nowrap;">+ Milestone</button>
+                </div>
+              </div>
             </div>
           </div>
         </div>`;
@@ -1364,10 +1734,11 @@ function renderProjects(){
 /* ── PEOPLE ── */
 function addPerson(){const inp=document.getElementById('newPersonIn');const v=inp?inp.value.trim():'';if(!v)return;S.people.push({id:uid(),name:v});inp.value='';saveH();renderPeople();renderTopics();}
 function removePerson(id){S.people=S.people.filter(p=>p.id!==id);S.topics=S.topics.map(t=>t.personId===id?{...t,personId:''}:t);save();renderPeople();renderTopics();}
+function movePersonUp(id){const i=S.people.findIndex(p=>p.id===id);if(i<=0)return;[S.people[i-1],S.people[i]]=[S.people[i],S.people[i-1]];save();renderPeople();renderTopics();}
 function renderPeople(){
   const bar=document.getElementById('peopleBar');
   const tSel=document.getElementById('topicPerson'),mSel=document.getElementById('meetingPerson');
-  const chips=S.people.map((p,i)=>`<div class="person-chip"><div class="avatar ${avClass(i)}">${initials(p.name)}</div>${esc(p.name)}<button class="rm-p" onclick="removePerson('${p.id}')">×</button></div>`).join('');
+  const chips=S.people.map((p,i)=>`<div class="person-chip"><div class="avatar ${avClass(i)}">${initials(p.name)}</div>${esc(p.name)}${i>0?`<button class="rm-p" title="Move up" onclick="movePersonUp('${p.id}')">↑</button>`:''}<button class="rm-p" onclick="removePerson('${p.id}')">×</button></div>`).join('');
   bar.innerHTML=chips+`<div class="add-person-row fw"><input type="text" id="newPersonIn" placeholder="Add team member…" onkeydown="if(event.key==='Enter')addPerson()" /><button class="btn btn-wine btn-sm" onclick="addPerson()">+ Add</button></div>`;
   const tCur=tSel.value,mCur=mSel.value;
   tSel.innerHTML='<option value="">Everyone</option>'+S.people.map(p=>`<option value="${p.id}">${esc(p.name)}</option>`).join('');
@@ -1479,9 +1850,9 @@ function addDecision(){
   const v=document.getElementById('decisionIn').value.trim();if(!v)return;
   S.decisions.unshift({id:uid(),text:v,owner:document.getElementById('decisionOwner').value.trim(),category:document.getElementById('decisionCat').value,date:document.getElementById('decisionDate').value||today()});
   document.getElementById('decisionIn').value='';document.getElementById('decisionOwner').value='';document.getElementById('decisionDate').value=today();
-  saveH();renderDecisions();updateStats();
+  saveH();updateStats();
 }
-function deleteDecision(id){S.decisions=S.decisions.filter(d=>d.id!==id);saveH();renderDecisions();updateStats();}
+function deleteDecision(id){S.decisions=S.decisions.filter(d=>d.id!==id);saveH();updateStats();}
 
 function decCard(d,i,total){
   return`<div class="decision-card"><div class="decision-top" id="dec-${d.id}">
@@ -1512,7 +1883,7 @@ function decCompact(d,i,total){
   </div>`;
 }
 
-function renderDecisions(){
+function {
   const list=document.getElementById('decisionList');
   const fmt=getFmt('decFmt');
   if(!S.decisions.length){list.innerHTML='<div class="empty-state"><div class="empty-icon">⚖️</div>No decisions logged yet</div>';return;}
@@ -1613,10 +1984,10 @@ function addMeeting(){
   const title=document.getElementById('meetingTitle').value.trim();if(!title)return;
   S.meetings.unshift({id:uid(),title,notes:document.getElementById('meetingNotes').value.trim(),personId:document.getElementById('meetingPerson').value,date:document.getElementById('meetingDate').value||today(),open:false});
   document.getElementById('meetingTitle').value='';document.getElementById('meetingNotes').value='';document.getElementById('meetingDate').value=today();
-  saveH();renderMeetings();updateStats();
+  saveH();updateStats();
 }
-function toggleMeeting(id){const m=S.meetings.find(m=>m.id===id);if(m)m.open=!m.open;save();renderMeetings();}
-function deleteMeeting(id){S.meetings=S.meetings.filter(m=>m.id!==id);saveH();renderMeetings();updateStats();}
+function toggleMeeting(id){const m=S.meetings.find(m=>m.id===id);if(m)m.open=!m.open;save();}
+function deleteMeeting(id){S.meetings=S.meetings.filter(m=>m.id!==id);saveH();updateStats();}
 function editMeeting(id){
   const m=S.meetings.find(m=>m.id===id);if(!m)return;
   const body=document.getElementById('mb-'+id);if(!body)return;
@@ -1629,10 +2000,10 @@ function editMeeting(id){
     <textarea class="meeting-edit-ta" id="me-${id}">${esc(m.notes)}</textarea>
     <div class="meeting-edit-actions">
       <button class="btn btn-plum btn-sm" onclick="saveMeeting('${id}')">Save</button>
-      <button class="btn btn-sm btn-ghost" onclick="renderMeetings()">Cancel</button>
+      <button class="btn btn-sm btn-ghost" onclick="">Cancel</button>
     </div>`;
 }
-function saveMeeting(id){const ta=document.getElementById('me-'+id);if(!ta)return;const m=S.meetings.find(m=>m.id===id);if(m)m.notes=ta.value.trim();saveH();renderMeetings();}
+function saveMeeting(id){const ta=document.getElementById('me-'+id);if(!ta)return;const m=S.meetings.find(m=>m.id===id);if(m)m.notes=ta.value.trim();saveH();}
 
 function mtgFull(m){
   const person=S.people.find(p=>p.id===m.personId);
@@ -1661,7 +2032,7 @@ function mtgCompact(m){
   </div>`;
 }
 
-function renderMeetings(){
+function {
   const list=document.getElementById('meetingList');
   const fmt=getFmt('mtgFmt');
   if(!S.meetings.length){list.innerHTML='<div class="empty-state"><div class="empty-icon">📋</div>No meetings logged yet</div>';return;}
@@ -1686,7 +2057,7 @@ function renderMeetings(){
 }
 
 /* ── KEYBOARD ── */
-[['taskIn',addTask],['topicIn',addTopic],['projIn',addProject],['decisionIn',addDecision],['meetingTitle',null]].forEach(([id,fn])=>{
+[['taskIn',addTask],['topicIn',addTopic],['projIn',addProject]].forEach(([id,fn])=>{
   const el=document.getElementById(id);
   if(el&&fn)el.addEventListener('keydown',e=>{if(e.key==='Enter')fn();});
 });
@@ -1698,7 +2069,7 @@ document.addEventListener('keydown',e=>{
   if((e.ctrlKey||e.metaKey)&&e.key==='y'){e.preventDefault();redo();}
 });
 
-load();setDate();renderTasks();renderProjects();renderPeople();renderTopics();renderDecisions();renderMeetings();renderBudget();updateStats();startAutoBackup();
+load();setDate();renderTasks();renderProjects();renderPeople();renderTopics();updateStats();startAutoBackup();
 // Refresh time highlights every 60 seconds
 setInterval(()=>{ renderTasks(); }, 60000);
 
@@ -2066,20 +2437,7 @@ function exportWord(){
 </style></head>
 <body>
 
-<!-- Auto-backup history modal -->
-<div class="backup-history-overlay" id="backupHistoryOverlay" onclick="if(event.target===this)closeBackupHistory()">
-  <div class="backup-history-box">
-    <div class="backup-history-header">
-      <span class="backup-history-title">Auto-Backup History</span>
-      <button onclick="closeBackupHistory()" style="font-family:'Space Mono',monospace;font-size:9px;padding:3px 10px;border:1px solid var(--border);color:var(--text-3);background:transparent;cursor:pointer;border-radius:0;text-transform:uppercase;letter-spacing:.08em;">Close</button>
-    </div>
-    <div class="backup-history-body" id="backupHistoryBody"></div>
-    <div class="backup-history-footer">
-      <span style="font-family:'Space Mono',monospace;font-size:9px;color:var(--text-3);letter-spacing:.04em;">Up to 48 snapshots stored locally (every 30 min) · Click Restore to load any snapshot</span>
-      <button onclick="clearAllAutoBackups()" style="margin-left:auto;font-family:'Space Mono',monospace;font-size:9px;padding:3px 10px;border:1px solid var(--border);color:var(--text-3);background:transparent;cursor:pointer;border-radius:0;text-transform:uppercase;letter-spacing:.08em;">Clear all</button>
-    </div>
-  </div>
-</div>
+
 
     </div>
     </div>
@@ -2230,7 +2588,7 @@ function editDecision(id){
     </div>
     <div class="inline-edit-actions">
       <button class="save-btn" onclick="saveEditDecision('${id}')">Save</button>
-      <button class="cancel-btn" onclick="renderDecisions()">Cancel</button>
+      <button class="cancel-btn" onclick="">Cancel</button>
     </div>
   </div>`;
 }
@@ -2240,7 +2598,7 @@ function saveEditDecision(id){
   d.text=v;d.owner=document.getElementById('ed-own-'+id)?.value.trim()||'';
   d.category=document.getElementById('ed-cat-'+id)?.value||d.category;
   d.date=document.getElementById('ed-date-'+id)?.value||d.date;
-  saveH();renderDecisions();
+  saveH();
 }
 function editProject(id){
   const p=S.projects.find(p=>p.id===id);if(!p)return;
@@ -2532,7 +2890,7 @@ function contractMeetingNotes(id){
   if(!body) return;
   body.classList.remove('expanded');
   // Re-render meeting to restore normal view
-  renderMeetings();
+  
 }
 
 function saveExpandedNotes(id){
@@ -2660,7 +3018,7 @@ function showBackupToast(key){
     <div style="display:flex;gap:8px;">
       <button onclick="pickBackupFile();document.getElementById('autoBackupToast').remove();"
         style="font-family:'Space Mono',monospace;font-size:10px;font-weight:700;
-        padding:7px 14px;border:none;background:#1E3A5C;color:#fff;cursor:pointer;
+        padding:7px 14px;border:none;background:var(--indigo);color:#fff;cursor:pointer;
         text-transform:uppercase;letter-spacing:.1em;flex:1;">
         📂 Set Auto-Backup
       </button>
@@ -2707,7 +3065,7 @@ function _REPLACED_showBackupToast_placeholder(){
     <div style="display:flex;gap:8px;margin-top:12px;">
       <button onclick="backupAll();document.getElementById('autoBackupToast').remove();"
         style="font-family:'Space Mono',monospace;font-size:10px;font-weight:700;
-        padding:7px 16px;border:none;background:#1E3A5C;color:#fff;
+        padding:7px 16px;border:none;background:var(--indigo);color:#fff;
         cursor:pointer;text-transform:uppercase;letter-spacing:.1em;flex:1;">
         ⬇ Download Now
       </button>
@@ -2907,12 +3265,12 @@ function addBudgetItem(){
   document.getElementById('biDesc').value='';
   document.getElementById('biAmount').value='';
   document.getElementById('biNote').value='';
-  save();renderBudget();updateStats();
+  save();updateStats();
 }
 
 function deleteBudgetItem(id){
   S.budgetItems=(S.budgetItems||[]).filter(x=>x.id!==id);
-  saveH();renderBudget();updateStats();
+  saveH();updateStats();
 }
 
 function editBudgetItem(id){
@@ -2927,7 +3285,7 @@ function editBudgetItem(id){
     </div>
     <div class="inline-edit-actions">
       <button class="save-btn" onclick="saveBudgetEdit('${id}')">Save</button>
-      <button class="cancel-btn" onclick="renderBudget()">Cancel</button>
+      <button class="cancel-btn" onclick="">Cancel</button>
     </div>
   </div>`;
 }
@@ -2937,7 +3295,7 @@ function saveBudgetEdit(id){
   item.desc=document.getElementById('be-desc-'+id)?.value.trim()||item.desc;
   item.amount=parseFloat(document.getElementById('be-amt-'+id)?.value)||0;
   item.note=document.getElementById('be-note-'+id)?.value.trim()||'';
-  saveH();renderBudget();
+  saveH();
 }
 
 function fmtMoney(n){
@@ -2945,13 +3303,12 @@ function fmtMoney(n){
   return '$'+Number(n).toLocaleString('en-US',{minimumFractionDigits:0,maximumFractionDigits:0});
 }
 
-function renderBudget(){
+function {
   if(!S.budgetItems)S.budgetItems=[];
   const items=S.budgetItems;
   const total=items.reduce((s,x)=>s+(x.amount||0),0);
 
   // Badge
-  const badge=document.getElementById('bBudget');
   if(badge)badge.textContent=items.length+' item'+(items.length!==1?'s':'');
 
   // Total bar
